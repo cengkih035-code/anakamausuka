@@ -1,0 +1,97 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>anakamau Slot Simulator</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        text-align: center;
+        background-color: #f9f9f9;
+        margin: 0;
+        padding: 0;
+        color: #333;
+    }
+    h1 {
+        color: #ff9800;
+        margin-top: 20px;
+    }
+    .slot-container {
+        display: flex;
+        justify-content: center;
+        margin: 40px auto;
+        gap: 10px;
+    }
+    .reel {
+        width: 100px;
+        height: 100px;
+        border: 3px solid #ff9800;
+        border-radius: 10px;
+        background-color: white;
+        font-size: 48px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+    button {
+        padding: 12px 24px;
+        font-size: 18px;
+        background-color: #ff9800;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+    }
+    button:hover {
+        background-color: #e68900;
+    }
+</style>
+</head>
+<body>
+    <h1>🎰 anakamau Slot Simulator 🎰</h1>
+    <div class="slot-container">
+        <div class="reel" id="reel1">🍒</div>
+        <div class="reel" id="reel2">🍋</div>
+        <div class="reel" id="reel3">🍇</div>
+    </div>
+    <button onclick="spin()">Putar!</button>
+    <h2 id="result"></h2>
+
+    <script>
+        const symbols = ["🍒", "🍋", "🍇", "🍉", "⭐", "🔔"];
+        
+        function spin() {
+            document.getElementById("result").textContent = "";
+            let reel1 = document.getElementById("reel1");
+            let reel2 = document.getElementById("reel2");
+            let reel3 = document.getElementById("reel3");
+
+            let count = 0;
+            let interval = setInterval(() => {
+                reel1.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+                reel2.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+                reel3.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+                count++;
+                if(count > 20) {
+                    clearInterval(interval);
+                    checkWin();
+                }
+            }, 100);
+        }
+
+        function checkWin() {
+            let r1 = document.getElementById("reel1").textContent;
+            let r2 = document.getElementById("reel2").textContent;
+            let r3 = document.getElementById("reel3").textContent;
+            if (r1 === r2 && r2 === r3) {
+                document.getElementById("result").textContent = "🎉 Jackpot! 🎉";
+            } else {
+                document.getElementById("result").textContent = "Coba lagi!";
+            }
+        }
+    </script>
+</body>
+</html>
